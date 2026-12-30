@@ -1,0 +1,114 @@
+{
+  "updated": "2026-12-30",
+  "resort": "Largo Resort",
+  "address": "101740 Overseas Highway, Key Largo, FL 33037",
+  "dates": "Thursday, October 7 to Sunday, October 10, 2027",
+  "listings": [
+    {
+      "id": "shore-house",
+      "name": "Shore House",
+      "sleeps": 6,
+      "units": 1,
+      "summary": "Three bedrooms with a King bed in each, 4 baths and a full kitchen. On the bay, about 2,200 sq ft.",
+      "price": "$4,590",
+      "perPerson": "about $765 a person with 6",
+      "photos": [
+        {"file": "shore-house/01-outside", "caption": "Outside", "source": "https://largoresort.com/wp-content/uploads/largo-resort-shore-house-1.jpg"},
+        {"file": "shore-house/02-living-room", "caption": "Living room", "source": "https://largoresort.com/wp-content/uploads/largo-resort-shore-house-9.jpg"},
+        {"file": "shore-house/03-kitchen", "caption": "Kitchen", "source": "https://largoresort.com/wp-content/uploads/largo-resort-shore-house-11.jpg"},
+        {"file": "shore-house/04-bedroom-1", "caption": "Bedroom 1 of 3", "source": "https://largoresort.com/wp-content/uploads/largo-resort-shore-house-2.jpg"},
+        {"file": "shore-house/05-bedroom-2", "caption": "Bedroom 2 of 3", "source": "https://largoresort.com/wp-content/uploads/largo-resort-shore-house-4.jpg"},
+        {"file": "shore-house/06-bedroom-3", "caption": "Bedroom 3 of 3", "source": "https://largoresort.com/wp-content/uploads/largo-resort-shore-house-6.jpg"},
+        {"file": "shore-house/07-bathroom", "caption": "Bathroom", "source": "https://largoresort.com/wp-content/uploads/largo-resort-shore-house-7.jpg"},
+        {"file": "shore-house/08-bathroom-2", "caption": "Another bathroom", "source": "https://largoresort.com/wp-content/uploads/largo-resort-shore-house-3.jpg"},
+        {"file": "shore-house/09-back-lawn", "caption": "Back lawn", "source": "https://largoresort.com/wp-content/uploads/largo-resort-shore-house-20.jpg"},
+        {"file": "shore-house/10-on-the-bay", "caption": "On the bay", "source": "https://largoresort.com/wp-content/uploads/largo-resort-shore-house-18.jpg"}
+      ]
+    },
+    {
+      "id": "beach-house",
+      "name": "Beach House",
+      "sleeps": 4,
+      "units": 1,
+      "summary": "Two bedrooms with a King bed in each, a full kitchen and a patio on the bay. 1,200 sq ft.",
+      "price": "$3,060",
+      "perPerson": "about $765 a person with 4",
+      "photos": [
+        {"file": "beach-house/01-patio", "caption": "Outside: the patio on the bay", "source": "https://largoresort.com/wp-content/uploads/largo-resort-shore-guest-house-4.jpg"},
+        {"file": "beach-house/02-living-room", "caption": "Living room", "source": "https://largoresort.com/wp-content/uploads/largo-resort-shore-guest-house-1.jpg"},
+        {"file": "beach-house/03-bedroom", "caption": "One of the two bedrooms", "source": "https://largoresort.com/wp-content/uploads/largo-resort-shore-guest-house-3.jpg"}
+      ]
+    },
+    {
+      "id": "sunset-bungalow",
+      "name": "Sunset Bungalow",
+      "sleeps": 4,
+      "units": 1,
+      "summary": "A King bedroom plus a Queen Murphy bed, 2 baths. Beside the pool, with a terrace over the bay. 800 sq ft.",
+      "price": "$1,912.50",
+      "perPerson": "about $478 a person with 4",
+      "photoNote": "Largo shows the same inside photos for all of its bungalows, so details may differ a little.",
+      "photos": [
+        {"file": "sunset-bungalow/01-outside", "caption": "Outside", "source": "https://largoresort.com/wp-content/uploads/largo-resort-sunset-bungalow-exterior-2026.jpg"},
+        {"file": "bungalow/02-living-room", "caption": "Living room and kitchenette", "source": "https://largoresort.com/wp-content/uploads/largo-resort-bungalow-suite-living-kitchenette-2026.jpg"},
+        {"file": "bungalow/03-sitting-area", "caption": "Sitting area", "source": "https://largoresort.com/wp-content/uploads/largo-resort-bungalow-suite-sitting-area-2026.jpg"},
+        {"file": "bungalow/04-murphy-bed-down", "caption": "Living room with the Murphy bed down", "source": "https://largoresort.com/wp-content/uploads/largo-resort-bungalow-suite-murphy-bed-living-2026.jpg"},
+        {"file": "bungalow/05-murphy-bed", "caption": "Queen Murphy bed", "source": "https://largoresort.com/wp-content/uploads/largo-resort-bungalow-suite-murphy-bed-2026.jpg"},
+        {"file": "bungalow/06-king-bedroom", "caption": "King bedroom", "source": "https://largoresort.com/wp-content/uploads/largo-resort-bungalow-suite-king-bedroom-2026.jpg"},
+        {"file": "bungalow/07-king-bedroom-2", "caption": "King bedroom, other side", "source": "https://largoresort.com/wp-content/uploads/largo-resort-bungalow-suite-king-bedroom-view-2-2026.jpg"},
+        {"file": "bungalow/08-bathroom", "caption": "Bathroom", "source": "https://largoresort.com/wp-content/uploads/largo-resort-bungalow-suite-bathroom-2026.jpg"}
+      ]
+    },
+    {
+      "id": "garden-bungalow",
+      "name": "Garden Bungalow",
+      "sleeps": 4,
+      "units": 5,
+      "summary": "A King bedroom plus a Queen Murphy bed, 2 baths. Garden bungalow with a terrace, 800 sq ft.",
+      "price": "$1,657.50",
+      "perPerson": "about $414 a person with 4",
+      "dog": "One of the five is dog-friendly: dogs 50 pounds or less, $75 pet fee.",
+      "photoNote": "Largo shows the same inside photos for all of its bungalows, so details may differ a little.",
+      "photos": [
+        {"file": "garden-bungalow/01-outside-serenity", "caption": "Outside (Serenity)", "source": "https://largoresort.com/wp-content/uploads/largo-resort-serenity-bungalow-exterior-2026.jpg"},
+        {"file": "garden-bungalow/01-outside-twilight", "caption": "Outside (Twilight)", "source": "https://largoresort.com/wp-content/uploads/largo-resort-twilight-bungalow-exterior-2026.jpg"},
+        {"file": "bungalow/02-living-room", "caption": "Living room and kitchenette", "source": "https://largoresort.com/wp-content/uploads/largo-resort-bungalow-suite-living-kitchenette-2026.jpg"},
+        {"file": "bungalow/03-sitting-area", "caption": "Sitting area", "source": "https://largoresort.com/wp-content/uploads/largo-resort-bungalow-suite-sitting-area-2026.jpg"},
+        {"file": "bungalow/04-murphy-bed-down", "caption": "Living room with the Murphy bed down", "source": "https://largoresort.com/wp-content/uploads/largo-resort-bungalow-suite-murphy-bed-living-2026.jpg"},
+        {"file": "bungalow/05-murphy-bed", "caption": "Queen Murphy bed", "source": "https://largoresort.com/wp-content/uploads/largo-resort-bungalow-suite-murphy-bed-2026.jpg"},
+        {"file": "bungalow/06-king-bedroom", "caption": "King bedroom", "source": "https://largoresort.com/wp-content/uploads/largo-resort-bungalow-suite-king-bedroom-2026.jpg"},
+        {"file": "bungalow/07-king-bedroom-2", "caption": "King bedroom, other side", "source": "https://largoresort.com/wp-content/uploads/largo-resort-bungalow-suite-king-bedroom-view-2-2026.jpg"},
+        {"file": "bungalow/08-bathroom", "caption": "Bathroom", "source": "https://largoresort.com/wp-content/uploads/largo-resort-bungalow-suite-bathroom-2026.jpg"}
+      ]
+    },
+    {
+      "id": "bali-room",
+      "name": "Bali Room",
+      "sleeps": 2,
+      "units": 1,
+      "summary": "A King bed, a private deck and a tiki hut. 260 sq ft, best for a couple.",
+      "price": "$1,147.50",
+      "perPerson": "about $574 a person with 2",
+      "photos": [
+        {"file": "bali-room/01-bedroom-deck", "caption": "Bedroom, opening onto the deck", "source": "https://largoresort.com/wp-content/uploads/new-accomodation-bali-room-largo-resort-florida.jpg"},
+        {"file": "bali-room/02-bedroom", "caption": "Bedroom", "source": "https://largoresort.com/wp-content/uploads/bali-room-largo-resort-florida-2.jpg"}
+      ]
+    },
+    {
+      "id": "airstream",
+      "name": "Vintage Airstream",
+      "sleeps": 3,
+      "units": 1,
+      "summary": "A Queen bed plus a twin, a kitchenette and a porch. 535 sq ft.",
+      "price": "$1,147.50",
+      "perPerson": "about $383 a person with 3",
+      "photos": [
+        {"file": "airstream/01-living-room", "caption": "Living room", "source": "https://largoresort.com/wp-content/uploads/largo-resort-airstream-2.jpg"},
+        {"file": "airstream/02-kitchenette", "caption": "Living room and kitchenette", "source": "https://largoresort.com/wp-content/uploads/largo-resort-airstream-1.jpg"},
+        {"file": "airstream/03-queen-bed", "caption": "Queen bed", "source": "https://largoresort.com/wp-content/uploads/largo-resort-airstream-3.jpg"},
+        {"file": "airstream/04-twin-bed", "caption": "Twin bed", "source": "https://largoresort.com/wp-content/uploads/largo-resort-airstream-5.jpg"},
+        {"file": "airstream/05-bathroom", "caption": "Bathroom", "source": "https://largoresort.com/wp-content/uploads/largo-resort-airstream-4.jpg"}
+      ]
+    }
+  ]
+}

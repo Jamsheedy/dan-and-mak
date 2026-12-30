@@ -1,0 +1,632 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#AFCCD1">
+<title>Stay with us · MaKayla &amp; Daniel</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23AFCCD1'/%3E%3Cpath d='M7 23 Q16 7 26 9 Q22 21 7 23z' fill='%23fff'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baskervville:ital@0;1&family=Josefin+Sans:wght@400;600&family=WindSong:wght@400;500&display=swap">
+<style>
+/* Look: borrowed from the couple's Minted site so this reads as one website.
+   Sea-glass bar, olive ink, a script for names and titles, a Baskerville for everything else. */
+:root{
+  --bar:#AFCCD1; --olive:#818C61; --ink:#687350; --ink-soft:#8A9470; --leaf:#A5B37B;
+  --deep:#435D5B; --deep-press:#35504E; --paper:#fff; --wash:#F5F7F0; --line:#E3E8D8;
+  --taken:#8C9088; --warn:#9A4B2F; --warn-wash:#FBF1EC;
+  --serif:"Baskervville","Libre Baskerville",Baskerville,Georgia,serif;
+  --caps:"Josefin Sans","Gill Sans","Trebuchet MS",sans-serif;
+  --script:"WindSong","Snell Roundhand","Apple Chancery",cursive;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+html.locked{overflow:hidden}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--serif);font-size:17px;line-height:1.6}
+img{display:block;max-width:100%}
+a{color:var(--deep)}
+button{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--deep);outline-offset:3px}
+.caps{font-family:var(--caps);text-transform:uppercase;letter-spacing:.16em;font-size:.72rem;font-weight:600}
+
+/* Menu bar and names, as on the Minted site */
+.bar{background:var(--bar);min-height:54px;display:flex;justify-content:center;align-items:center;gap:clamp(14px,5vw,34px);
+  padding:0 12px;position:sticky;top:0;z-index:5}
+.bar a{font-family:var(--caps);font-size:.82rem;letter-spacing:.22em;text-transform:uppercase;color:#fff;text-decoration:none;
+  padding:18px 2px 15px}
+.bar a:hover,.bar a[aria-current]{border-bottom:1px solid #fff;padding-bottom:14px}
+.names{display:flex;justify-content:center;align-items:center;gap:14px;padding:14px 12px 8px;font-family:var(--script);
+  font-size:clamp(1.7rem,7vw,2.7rem);color:var(--olive);line-height:1.2;text-decoration:none;white-space:nowrap}
+.names svg{width:30px;height:30px;flex:none}
+.band{height:7px;background:repeating-linear-gradient(90deg,#C5D6A0 0 46px,#9DB579 46px 50px);opacity:.75}
+
+.wrap{max-width:1080px;margin:0 auto;padding:0 16px}
+.hero{text-align:center;padding:34px 0 8px;max-width:640px;margin:0 auto}
+.hero h1{font-family:var(--script);font-weight:500;font-size:clamp(2.9rem,12vw,3.8rem);line-height:1.15;margin:14px 0 0;color:var(--olive)}
+.sprig{display:block;width:112px;height:38px;margin:2px auto 10px}
+.hero p{margin:0 auto;max-width:34em}
+
+.steps{list-style:none;margin:26px auto 0;padding:0;display:grid;gap:10px;max-width:880px}
+.steps li{display:grid;grid-template-columns:38px 1fr;gap:12px;align-items:start;background:var(--wash);padding:14px 16px;border-radius:4px}
+.steps .n{font-family:var(--caps);font-weight:600;font-size:.95rem;width:38px;height:38px;border-radius:50%;border:1px solid var(--leaf);
+  display:grid;place-items:center;color:var(--olive);background:#fff;padding-top:2px}
+.steps b{display:block;font-weight:400;font-family:var(--caps);text-transform:uppercase;letter-spacing:.14em;font-size:.8rem;color:var(--deep);
+  margin-bottom:2px;font-weight:600}
+.steps span{font-size:.95rem;line-height:1.45;display:block}
+.fine{font-size:.92rem;text-align:center;color:var(--ink);max-width:40em;margin:16px auto 0}
+
+.notice{margin:22px auto 0;max-width:640px;border:1px solid var(--leaf);background:#fff;border-radius:4px;padding:14px 16px;display:flex;
+  gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+.notice p{margin:0;flex:1 1 220px;font-size:.98rem}
+.notice.practice{border-style:dashed;justify-content:center;text-align:center;color:var(--warn);border-color:var(--warn)}
+.link{background:none;border:0;padding:6px 0;font-family:var(--caps);text-transform:uppercase;letter-spacing:.14em;font-size:.78rem;
+  font-weight:600;color:var(--deep);text-decoration:underline;text-underline-offset:4px;cursor:pointer}
+
+.list{display:grid;gap:26px;margin:30px 0 0}
+.card{border:1px solid var(--line);border-radius:4px;overflow:hidden;background:#fff;display:flex;flex-direction:column;scroll-margin-top:70px}
+.card .body{padding:16px 18px 20px;display:flex;flex-direction:column;gap:8px;flex:1}
+.card h2{font-family:var(--script);font-weight:500;font-size:clamp(1.95rem,8.6vw,2.35rem);line-height:1.15;margin:4px 0 0;color:var(--olive);text-wrap:balance}
+.head{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.chip{font-family:var(--caps);font-size:.68rem;font-weight:600;letter-spacing:.14em;text-transform:uppercase;padding:6px 10px 4px;
+  border-radius:999px;background:#EDF3E2;color:#55653A;white-space:nowrap}
+.chip.taken{background:#ECECEA;color:#5F635C}
+.sleeps{font-family:var(--caps);font-weight:600;letter-spacing:.12em;text-transform:uppercase;font-size:.78rem;color:var(--deep)}
+.card p{margin:0}
+.price{border-top:1px solid var(--line);margin-top:6px;padding-top:10px;display:flex;justify-content:space-between;gap:6px 14px;
+  flex-wrap:wrap;align-items:baseline}
+.price b{font-weight:400;font-size:1.12rem;color:var(--deep)}
+.price span{font-size:.92rem}
+.note{font-size:.9rem;font-style:italic}
+.card .btn{margin-top:auto}
+.card .body>.spacer{flex:1;min-height:4px}
+.btn{display:block;width:100%;border:0;border-radius:2px;background:var(--deep);color:#fff;font-family:var(--caps);font-weight:600;
+  text-transform:uppercase;letter-spacing:.16em;font-size:.82rem;padding:17px 16px 14px;cursor:pointer;text-align:center;text-decoration:none}
+.btn:hover{background:var(--deep-press)}
+.btn[disabled]{background:#C9CFC8;cursor:default}
+.btn.ghost{background:#fff;color:var(--deep);border:1px solid var(--deep)}
+.card.taken .gallery img{filter:grayscale(1) opacity(.55)}
+.card.taken h2,.card.taken .body{color:var(--taken)}
+.card.taken .price b,.card.taken .sleeps{color:var(--taken)}
+
+/* Photo strip: swipe sideways, tap to see it full screen */
+.gallery{position:relative;background:var(--wash)}
+.track{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;-webkit-overflow-scrolling:touch;outline-offset:-3px}
+.track::-webkit-scrollbar{display:none}
+.slide{flex:0 0 100%;margin:0;position:relative;scroll-snap-align:start;scroll-snap-stop:always;cursor:zoom-in}
+.slide img{width:100%;height:auto;aspect-ratio:3/2;object-fit:cover}
+.slide figcaption{position:absolute;left:0;right:0;bottom:0;padding:26px 14px 10px;color:#fff;font-size:.95rem;
+  background:linear-gradient(transparent,rgba(20,32,30,.62));pointer-events:none}
+.count{position:absolute;top:10px;right:10px;background:rgba(20,32,30,.58);color:#fff;font-family:var(--caps);font-size:.72rem;
+  letter-spacing:.1em;padding:6px 10px 4px;border-radius:999px;pointer-events:none}
+.arrow{position:absolute;top:50%;transform:translateY(-50%);width:40px;height:40px;border-radius:50%;border:0;background:rgba(255,255,255,.9);
+  color:var(--deep);font-size:1.3rem;line-height:1;cursor:pointer;display:none;place-items:center;padding:0 0 3px}
+.arrow.prev{left:10px}.arrow.next{right:10px}
+.arrow[disabled]{opacity:0;pointer-events:none}
+@media (hover:hover) and (pointer:fine){.arrow{display:grid}}
+
+.more{max-width:640px;margin:38px auto 0;text-align:center}
+.more h2{font-family:var(--script);font-weight:500;font-size:2.4rem;color:var(--olive);margin:0 0 4px;line-height:1.2}
+.more p{margin:0 0 12px}
+footer{text-align:center;font-size:.85rem;color:var(--ink-soft);padding:34px 16px 44px}
+footer a{color:var(--ink)}
+
+/* Request form: a sheet from the bottom on a phone, a centred box on a wide screen */
+dialog{border:0;padding:0;color:var(--ink);font-family:var(--serif)}
+dialog::backdrop{background:rgba(27,40,38,.55)}
+#request{width:100%;max-width:100%;margin:auto 0 0;border-radius:16px 16px 0 0;max-height:94dvh;overflow:auto;background:#fff}
+#request .in{padding:18px 18px calc(22px + env(safe-area-inset-bottom));max-width:520px;margin:0 auto;position:relative}
+.x{position:absolute;top:10px;right:10px;width:44px;height:44px;border:0;background:none;font-size:1.7rem;line-height:1;color:var(--ink);
+  cursor:pointer;border-radius:50%}
+.pick{display:flex;gap:12px;align-items:center;padding-right:44px}
+.pick img{width:84px;height:64px;object-fit:cover;border-radius:3px;flex:none}
+.pick h2{font-family:var(--script);font-weight:500;font-size:clamp(1.5rem,6.4vw,2rem);line-height:1.15;margin:2px 0 0;color:var(--olive)}
+.pick small{font-size:.9rem;display:block}
+form{display:grid;gap:16px;margin-top:18px}
+label,.label{font-family:var(--caps);font-weight:600;letter-spacing:.12em;text-transform:uppercase;font-size:.74rem;color:var(--deep);
+  display:block;margin-bottom:6px}
+label i,.label i{font-style:normal;font-weight:400;letter-spacing:.06em;text-transform:none;color:var(--ink-soft);font-size:.82rem}
+input[type=text],textarea{width:100%;font-family:var(--serif);font-size:1.06rem;color:#3F4A3D;border:1px solid #C9D0BC;border-radius:3px;
+  padding:13px 12px;background:#fff}
+textarea{min-height:76px;resize:vertical}
+input[aria-invalid=true]{border-color:var(--warn)}
+.err{color:var(--warn);font-size:.92rem;margin:6px 0 0}
+.stepper{display:flex;align-items:center;gap:14px}
+.stepper button{width:48px;height:48px;border-radius:50%;border:1px solid var(--deep);background:#fff;color:var(--deep);font-size:1.5rem;
+  line-height:1;cursor:pointer;padding:0 0 3px}
+.stepper button[disabled]{border-color:#C9CFC8;color:#C9CFC8;cursor:default}
+.stepper output{font-size:1.5rem;min-width:1.6em;text-align:center;color:#3F4A3D}
+.stepper small{font-size:.9rem}
+.check{display:flex;gap:12px;align-items:flex-start;font-family:var(--serif);text-transform:none;letter-spacing:0;font-size:1rem;
+  font-weight:400;color:var(--ink);margin:0;cursor:pointer}
+.check input{width:24px;height:24px;margin:2px 0 0;accent-color:var(--deep);flex:none}
+.check small{display:block;font-size:.88rem;color:var(--ink-soft)}
+.hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+.alert{background:var(--warn-wash);color:var(--warn);border-radius:3px;padding:12px 14px;font-size:.98rem}
+.small{font-size:.9rem;text-align:center;margin:0}
+.done{text-align:center;padding:14px 0 4px;display:grid;gap:14px}
+.done .tick{width:62px;height:62px;border-radius:50%;background:#EDF3E2;display:grid;place-items:center;margin:0 auto}
+.done h2{font-family:var(--script);font-weight:500;font-size:2.6rem;color:var(--olive);margin:0;line-height:1.1}
+.done p{margin:0}
+[hidden]{display:none!important}
+
+/* Full-screen photos */
+#lightbox{width:100vw;height:100dvh;max-width:none;max-height:none;margin:0;background:#18211F;color:#fff}
+#lightbox .track{height:100%}
+#lightbox .slide{display:flex;flex-direction:column;justify-content:center;height:100%;cursor:default}
+#lightbox .slide img{width:100%;height:auto;max-height:calc(100% - 84px);aspect-ratio:auto;object-fit:contain;min-height:0}
+#lightbox .slide figcaption{position:static;background:none;text-align:center;padding:14px 16px 0;font-size:1.05rem}
+#lightbox .x{color:#fff;background:rgba(0,0,0,.35);z-index:2;top:calc(8px + env(safe-area-inset-top))}
+#lightbox .count{left:12px;right:auto;top:calc(16px + env(safe-area-inset-top))}
+#lightbox .arrow{background:rgba(255,255,255,.16);color:#fff}
+
+@media (min-width:720px){
+  .steps{grid-template-columns:repeat(3,1fr)}
+  .steps li{grid-template-columns:1fr;text-align:center;justify-items:center;padding:18px 16px}
+  #request{margin:auto;max-width:520px;border-radius:6px}
+}
+@media (min-width:900px){ .list{grid-template-columns:1fr 1fr;gap:30px} }
+@media (prefers-reduced-motion:reduce){ html{scroll-behavior:auto} .track{scroll-behavior:auto} }
+</style>
+</head>
+<body>
+
+<nav class="bar" aria-label="Wedding website">
+  <a data-site="/">Home</a>
+  <a data-site="/rsvp">RSVP</a>
+  <a data-site="/events">Events</a>
+  <a data-site="/accommodations" aria-current="true">Travel</a>
+</nav>
+<a class="names" data-site="/" aria-label="MaKayla and Daniel, back to our wedding website">
+  <span>MaKayla</span>
+  <svg viewBox="0 0 40 40" aria-hidden="true"><g fill="none" stroke="#9DB579" stroke-width="1.5" stroke-linecap="round">
+    <path d="M20 37V17"/><path d="M20 17Q12 12 5 15"/><path d="M20 17Q28 12 35 15"/><path d="M20 17Q13 7 7 5"/><path d="M20 17Q27 7 33 5"/>
+    <path d="M20 17Q19 8 20 2"/><path d="M20 17Q10 17 4 23"/><path d="M20 17Q30 17 36 23"/></g></svg>
+  <span>Daniel</span>
+</a>
+<div class="band" aria-hidden="true"></div>
+
+<main class="wrap">
+  <header class="hero">
+    <div class="caps">October 7 to 10, 2027 · Key Largo</div>
+    <h1>Stay with us</h1>
+    <svg class="sprig" viewBox="0 0 112 38" aria-hidden="true"></svg>
+    <p>We've reserved all of Largo Resort for the weekend, Thursday, October 7 to Sunday, October 10.
+       Pick a cabin below and send us a request. It takes about a minute.</p>
+  </header>
+
+  <ol class="steps">
+    <li><span class="n">1</span><div><b>Pick a cabin</b><span>Look through the photos, then tap Request under the one you'd like.</span></div></li>
+    <li><span class="n">2</span><div><b>We confirm</b><span>We'll be in touch to confirm your cabin.</span></div></li>
+    <li><span class="n">3</span><div><b>Pay Largo directly</b><span>Largo Resort sends you a link to book and pay. Your cabin is booked once you've paid the resort.</span></div></li>
+  </ol>
+  <p class="fine">Prices are for the whole cabin for all 3 nights, before the resort fee ($69 a night) and 12.5% tax.
+     Largo sends your exact total with the booking link.</p>
+
+  <div id="practice" class="notice practice" hidden><p>Practice mode: nothing you send here is saved.</p></div>
+  <div id="mine" class="notice" hidden aria-live="polite"><p></p><button class="link" type="button">Change it</button></div>
+  <div id="full" class="notice" hidden><p>Every cabin is spoken for. Join the waiting list and we'll be in touch if one opens up.</p>
+    <button class="link" type="button">Join the waiting list</button></div>
+
+  <section class="list" id="list" aria-label="Cabins" aria-busy="true"></section>
+  <p id="loadfail" class="alert" hidden>The cabins didn't load. Check your connection and refresh the page.</p>
+
+  <section class="more">
+    <h2>Good to know</h2>
+    <p>Check-in is after 4:00 PM and check-out is by 11:00 AM. The person booking must be 21 or older and will need a
+       photo ID and a credit card at check-in.</p>
+    <p>The Grand Lodge is ours for the weekend.</p>
+    <p>Largo Resort, 101740 Overseas Highway, Key Largo, FL 33037</p>
+    <p>Prefer a hotel, or missed out on a cabin? <a data-site="/accommodations">Nearby hotels are on our Travel page.</a></p>
+  </section>
+</main>
+
+<footer>
+  <p>Photos courtesy of <a href="https://largoresort.com/" rel="noopener">Largo Resort</a>.</p>
+  <p><a data-site="/">Back to our wedding website</a></p>
+</footer>
+
+<dialog id="request" aria-labelledby="rq-title">
+  <div class="in">
+    <button class="x" type="button" data-close aria-label="Close">&times;</button>
+    <div id="rq-form-view">
+      <div class="pick">
+        <img id="rq-img" alt="" width="84" height="64">
+        <div><span class="caps" id="rq-kicker">Request</span><h2 id="rq-title"></h2><small id="rq-sub"></small></div>
+      </div>
+      <form id="rq-form" novalidate>
+        <p id="rq-replaces" class="note" hidden></p>
+        <div>
+          <label for="rq-name">Your name</label>
+          <input id="rq-name" name="name" type="text" autocomplete="name" autocapitalize="words" maxlength="80" required>
+          <p id="rq-name-err" class="err" hidden>Please add your first and last name.</p>
+        </div>
+        <div>
+          <span class="label" id="rq-people-label">How many people, including you?</span>
+          <div class="stepper" role="group" aria-labelledby="rq-people-label">
+            <button type="button" id="rq-minus" aria-label="One fewer person">&minus;</button>
+            <output id="rq-people" aria-live="polite">2</output>
+            <button type="button" id="rq-plus" aria-label="One more person">+</button>
+            <small id="rq-max"></small>
+          </div>
+        </div>
+        <div>
+          <label for="rq-with">Who's staying with you? <i>Optional</i></label>
+          <input id="rq-with" name="with" type="text" autocapitalize="words" maxlength="160" autocomplete="off">
+        </div>
+        <label class="check" id="rq-dog-row" hidden>
+          <input id="rq-dog" type="checkbox">
+          <span>We're bringing a dog<small id="rq-dog-hint"></small></span>
+        </label>
+        <div>
+          <label for="rq-note">Anything we should know? <i>Optional</i></label>
+          <textarea id="rq-note" name="note" maxlength="400"></textarea>
+        </div>
+        <div class="hp" aria-hidden="true"><label for="rq-website">Leave this empty</label>
+          <input id="rq-website" name="website" type="text" tabindex="-1" autocomplete="off"></div>
+        <p id="rq-error" class="alert" role="alert" hidden></p>
+        <button class="btn" id="rq-send" type="submit">Send request</button>
+        <p class="small">This is a request, not a booking. Nothing is charged.</p>
+      </form>
+    </div>
+    <div id="rq-done-view" class="done" hidden>
+      <div class="tick" aria-hidden="true"><svg width="30" height="30" viewBox="0 0 30 30"><path d="M6 16l6 6 12-14" fill="none" stroke="#55653A" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+      <h2 id="rq-done-title" tabindex="-1">Request sent</h2>
+      <p id="rq-done-text"></p>
+      <p>This isn't a booking yet. We'll confirm with you, then Largo Resort sends a link to pay.</p>
+      <a class="btn" data-site="/rsvp">RSVP for the wedding</a>
+      <button class="btn ghost" type="button" data-close>Done</button>
+    </div>
+  </div>
+</dialog>
+
+<dialog id="lightbox" aria-label="Photos">
+  <button class="x" type="button" data-close aria-label="Close photos">&times;</button>
+  <span class="count" id="lb-count"></span>
+  <div class="track" id="lb-track" tabindex="0"></div>
+  <button class="arrow prev" type="button" id="lb-prev" aria-label="Previous photo">&#8249;</button>
+  <button class="arrow next" type="button" id="lb-next" aria-label="Next photo">&#8250;</button>
+</dialog>
+
+<script src="config.js"></script>
+<script>
+(() => {
+  "use strict";
+  const CFG = Object.assign({ api: "", site: "https://dan-and-mak.minted.us" }, window.STAY || {});
+  const params = new URLSearchParams(location.search);
+  const PRACTICE = params.has("practice");
+  const WAITLIST = { id: "waiting-list", name: "Waiting list", sleeps: 6, units: 0, photos: [] };
+  const KEY = PRACTICE ? "stay.practice.v1" : "stay.request.v1";   // practice never touches a real request
+  const $ = (id) => document.getElementById(id);
+  const el = (tag, props = {}, kids = []) => {
+    const node = Object.assign(document.createElement(tag), props);
+    for (const kid of [].concat(kids)) if (kid != null) node.append(kid);
+    return node;
+  };
+
+  let data = null;          // cabins.json
+  let avail = {};           // listing id -> { open, total, dogOpen }
+  let current = null;       // listing in the open request form
+  let people = 2;
+  let sending = false;
+
+  /* ---------- small helpers ---------- */
+  document.querySelectorAll("[data-site]").forEach((a) => { a.href = CFG.site + a.dataset.site; });
+
+  // The leaf under the title: drawn here, our own artwork.
+  (function sprig() {
+    const svg = document.querySelector(".sprig");
+    let d = '<path d="M6 30Q56 8 106 12" fill="none" stroke="#9DB579" stroke-width="1.3" stroke-linecap="round"/>';
+    for (let i = 0; i < 11; i++) {
+      const t = 0.06 + i * 0.086, x = 6 + 100 * t, y = 30 - 18 * t - 22 * t * (1 - t) * 0.9, s = 1 - i * 0.045;
+      d += `<path d="M${x.toFixed(1)} ${y.toFixed(1)}q${(5 * s).toFixed(1)} ${(-11 * s).toFixed(1)} ${(15 * s).toFixed(1)} ${(-11 * s).toFixed(1)}q${(-5 * s).toFixed(1)} ${(8 * s).toFixed(1)} ${(-15 * s).toFixed(1)} ${(11 * s).toFixed(1)}z" fill="#A5B37B" opacity=".8"/>`;
+      d += `<path d="M${x.toFixed(1)} ${y.toFixed(1)}q${(9 * s).toFixed(1)} ${(2 * s).toFixed(1)} ${(14 * s).toFixed(1)} ${(10 * s).toFixed(1)}q${(-10 * s).toFixed(1)} ${(-1 * s).toFixed(1)} ${(-14 * s).toFixed(1)} ${(-10 * s).toFixed(1)}z" fill="#9DB579" opacity=".65"/>`;
+    }
+    svg.innerHTML = d;
+  })();
+
+  const saved = () => { try { return JSON.parse(localStorage.getItem(KEY) || "null"); } catch { return null; } };
+  const save = (value) => { try { localStorage.setItem(KEY, JSON.stringify(value)); } catch { /* private mode: fine */ } };
+  const listingById = (id) => (id === WAITLIST.id ? WAITLIST : data.listings.find((l) => l.id === id));
+  const openCount = (l) => (avail[l.id] ? avail[l.id].open : l.units);
+  const withThe = (l) => (l.id === WAITLIST.id ? "the waiting list" : "the " + l.name);
+  const photoUrl = (p, size) => `photos/${p.file}-${size}.jpg`;
+
+  /* ---------- availability ---------- */
+  function baked() {
+    const out = {};
+    for (const l of data.listings) out[l.id] = { open: l.units, total: l.units, dogOpen: !!l.dog };
+    const override = params.get("open");               // practice only: ?practice&open=sunset-bungalow:0,garden-bungalow:3
+    if (PRACTICE && override) for (const part of override.split(",")) {
+      const [id, n] = part.split(":");
+      if (out[id]) { out[id].open = Math.max(0, Math.min(out[id].total, Number(n) || 0)); if (params.has("nodog")) out[id].dogOpen = false; }
+    }
+    return out;
+  }
+  async function refresh() {
+    if (PRACTICE || !CFG.api) return;
+    try {
+      const ctl = new AbortController();
+      const timer = setTimeout(() => ctl.abort(), 9000);
+      const res = await fetch(CFG.api, { signal: ctl.signal, cache: "no-store" });
+      clearTimeout(timer);
+      const body = await res.json();
+      if (body && body.ok && body.listings) {
+        for (const l of data.listings) {
+          const live = body.listings[l.id];
+          if (live && Number.isFinite(live.open)) avail[l.id] = { open: live.open, total: live.total || l.units, dogOpen: live.dogOpen !== false };
+        }
+        renderList();
+      }
+    } catch { /* keep what is on screen */ }
+  }
+
+  /* ---------- cards ---------- */
+  function gallery(listing, eager) {
+    const track = el("div", { className: "track", tabIndex: 0 });
+    track.setAttribute("aria-label", `Photos of ${withThe(listing)}. Swipe or use the arrow keys.`);
+    listing.photos.forEach((p, i) => {
+      const img = el("img", { alt: `${listing.name}: ${p.caption}`, width: 720, height: 480, decoding: "async" });
+      img.loading = eager && i === 0 ? "eager" : "lazy";
+      img.srcset = `${photoUrl(p, 720)} 720w, ${photoUrl(p, 1080)} 1080w`;
+      img.sizes = "(min-width: 900px) 510px, (min-width: 720px) 92vw, 92vw";
+      img.src = photoUrl(p, 720);
+      const fig = el("figure", { className: "slide" }, [img, el("figcaption", { textContent: p.caption })]);
+      fig.addEventListener("click", () => openLightbox(listing, i));
+      track.append(fig);
+    });
+    const count = el("span", { className: "count", textContent: `1 / ${listing.photos.length}` });
+    const prev = el("button", { className: "arrow prev", type: "button", innerHTML: "&#8249;", disabled: true });
+    const next = el("button", { className: "arrow next", type: "button", innerHTML: "&#8250;" });
+    prev.setAttribute("aria-label", "Previous photo"); next.setAttribute("aria-label", "Next photo");
+    wireTrack(track, count, prev, next, listing.photos.length);
+    return el("div", { className: "gallery" }, [track, count, prev, next]);
+  }
+  function wireTrack(track, count, prev, next, total) {
+    const index = () => Math.round(track.scrollLeft / Math.max(1, track.clientWidth));
+    const go = (i) => track.scrollTo({ left: Math.max(0, Math.min(total - 1, i)) * track.clientWidth, behavior: "smooth" });
+    let queued = false;
+    const update = () => { queued = false; const i = index(); count.textContent = `${i + 1} / ${total}`; prev.disabled = i <= 0; next.disabled = i >= total - 1; };
+    track.addEventListener("scroll", () => { if (!queued) { queued = true; requestAnimationFrame(update); } }, { passive: true });
+    prev.addEventListener("click", () => go(index() - 1));
+    next.addEventListener("click", () => go(index() + 1));
+    track.addEventListener("keydown", (e) => {
+      if (e.key === "ArrowRight") { e.preventDefault(); go(index() + 1); }
+      if (e.key === "ArrowLeft") { e.preventDefault(); go(index() - 1); }
+    });
+    if (total < 2) { next.disabled = true; count.hidden = true; }
+    return { go, update };
+  }
+  function card(listing, eager) {
+    const open = openCount(listing);
+    const taken = open <= 0;
+    const chipText = taken ? "Taken" : listing.units > 1 ? `${open} of ${listing.units} left` : "Open";
+    const body = el("div", { className: "body" }, [
+      el("div", { className: "head" }, [
+        el("span", { className: "sleeps", textContent: `Sleeps ${listing.sleeps}` }),
+        el("span", { className: "chip" + (taken ? " taken" : ""), textContent: chipText }),
+      ]),
+      el("h2", { textContent: listing.name }),
+      el("p", { textContent: listing.summary }),
+      listing.dog ? el("p", { className: "note", textContent: listing.dog }) : null,
+      listing.photoNote ? el("p", { className: "note", textContent: listing.photoNote }) : null,
+      el("div", { className: "price" }, [
+        el("b", { textContent: `${listing.price} for all 3 nights` }),
+        el("span", { textContent: listing.perPerson }),
+      ]),
+      el("div", { className: "spacer" }),
+    ]);
+    if (!taken) {
+      const ready = PRACTICE || !!CFG.api;
+      const btn = el("button", { className: "btn", type: "button", textContent: ready ? "Request this cabin" : "Requests open soon", disabled: !ready });
+      btn.addEventListener("click", () => openRequest(listing));
+      body.append(btn);
+    }
+    const node = el("article", { className: "card" + (taken ? " taken" : ""), id: listing.id }, [gallery(listing, eager), body]);
+    node.setAttribute("aria-label", listing.name + (taken ? ", taken" : ""));
+    return node;
+  }
+  function renderList() {
+    const list = $("list");
+    const order = [...data.listings].sort((a, b) => (openCount(a) <= 0) - (openCount(b) <= 0));
+    list.replaceChildren(...order.map((l, i) => card(l, i === 0)));
+    list.setAttribute("aria-busy", "false");
+    $("full").hidden = !data.listings.every((l) => openCount(l) <= 0);
+    renderMine();
+  }
+  function renderMine() {
+    const mine = saved();
+    const box = $("mine");
+    if (!mine || !listingById(mine.listing)) { box.hidden = true; return; }
+    const when = new Date(mine.when).toLocaleDateString("en-US", { month: "long", day: "numeric" });
+    const what = mine.listing === WAITLIST.id ? "You joined the waiting list" : `You asked for ${withThe(listingById(mine.listing))}`;
+    box.querySelector("p").textContent = `${what} on ${when}. We'll be in touch to confirm.`;
+    box.hidden = false;
+  }
+
+  /* ---------- request form ---------- */
+  function setPeople(n) {
+    people = Math.max(1, Math.min(current.sleeps, n));
+    $("rq-people").textContent = people;
+    $("rq-minus").disabled = people <= 1;
+    $("rq-plus").disabled = people >= current.sleeps;
+  }
+  function openRequest(listing, prefill) {
+    current = listing;
+    const mine = saved();
+    const waiting = listing.id === WAITLIST.id;
+    $("rq-form-view").hidden = false; $("rq-done-view").hidden = true;
+    $("rq-kicker").textContent = waiting ? "Join" : "Request";
+    $("rq-title").textContent = waiting ? "The waiting list" : listing.name;
+    $("rq-sub").textContent = waiting ? "We'll be in touch if a cabin opens up." : `Sleeps ${listing.sleeps} · ${listing.price} for all 3 nights`;
+    const img = $("rq-img");
+    img.hidden = !listing.photos.length;
+    if (listing.photos.length) img.src = photoUrl(listing.photos[0], 720);
+    $("rq-max").textContent = waiting ? "" : `Sleeps up to ${listing.sleeps}`;
+    $("rq-send").textContent = waiting ? "Join the waiting list" : "Send request";
+
+    const dogRow = $("rq-dog-row");
+    dogRow.hidden = !listing.dog;
+    const dogOpen = !avail[listing.id] || avail[listing.id].dogOpen !== false;
+    $("rq-dog").checked = false; $("rq-dog").disabled = !dogOpen;
+    $("rq-dog-hint").textContent = dogOpen
+      ? "Dogs stay in the Sunrise Bungalow. 50 pounds or less, $75 pet fee."
+      : "The dog-friendly bungalow is already taken.";
+
+    const from = prefill || mine || {};
+    $("rq-name").value = from.name || "";
+    $("rq-with").value = prefill ? prefill.with || "" : "";
+    $("rq-note").value = prefill ? prefill.note || "" : "";
+    if (prefill && listing.dog && dogOpen) $("rq-dog").checked = !!prefill.dog;
+    setPeople(prefill ? prefill.people || 2 : Math.min(2, listing.sleeps));
+
+    const rep = $("rq-replaces");
+    rep.hidden = !mine;
+    if (mine && listingById(mine.listing)) rep.textContent = mine.listing === listing.id
+      ? "This updates the request you already sent."
+      : `This replaces your earlier request for ${withThe(listingById(mine.listing))}.`;
+
+    $("rq-error").hidden = true; $("rq-name-err").hidden = true; $("rq-name").removeAttribute("aria-invalid");
+    showDialog($("request"));
+    if (!$("rq-name").value) $("rq-name").focus({ preventScroll: true });
+  }
+  function fail(message) {
+    const box = $("rq-error");
+    box.textContent = message;
+    box.hidden = false;
+    box.scrollIntoView({ block: "nearest" });
+  }
+  async function send(payload) {
+    if (PRACTICE) {
+      await new Promise((r) => setTimeout(r, 700));
+      if (params.get("practice") === "fail") throw new Error("practice failure");
+      return { ok: true, id: "PRACTICE" };
+    }
+    const ctl = new AbortController();
+    const timer = setTimeout(() => ctl.abort(), 25000);
+    try {
+      // text/plain keeps this a "simple" request, which Google Apps Script accepts from any page.
+      const res = await fetch(CFG.api, { method: "POST", body: JSON.stringify(payload), signal: ctl.signal,
+        headers: { "Content-Type": "text/plain;charset=utf-8" } });
+      return await res.json();
+    } finally { clearTimeout(timer); }
+  }
+  $("rq-form").addEventListener("submit", async (e) => {
+    e.preventDefault();
+    if (sending) return;
+    const name = $("rq-name").value.trim().replace(/\s+/g, " ");
+    const nameOk = name.length >= 3 && /\S\s+\S/.test(name);
+    $("rq-name-err").hidden = nameOk;
+    if (!nameOk) { $("rq-name").setAttribute("aria-invalid", "true"); $("rq-name").focus(); return; }
+    $("rq-name").removeAttribute("aria-invalid");
+    const mine = saved();
+    const payload = {
+      listing: current.id, name, people, with: $("rq-with").value.trim(), dog: !!(current.dog && $("rq-dog").checked),
+      note: $("rq-note").value.trim(), website: $("rq-website").value, replaces: mine ? mine.id : "",
+    };
+    sending = true;
+    const btn = $("rq-send"), label = btn.textContent;
+    btn.disabled = true; btn.textContent = "Sending…"; $("rq-error").hidden = true;
+    try {
+      const out = await send(payload);
+      if (!out || !out.ok) {
+        if (out && out.error === "taken") {
+          fail(`Sorry, ${withThe(current)} was just taken. Close this and pick another cabin.`);
+          if (avail[current.id]) avail[current.id].open = 0;
+          renderList();
+        } else if (out && out.error === "busy") {
+          fail("We're getting a lot of requests right now. Please try again in a minute.");
+        } else {
+          fail("That didn't send. Please check what you typed and try again.");
+        }
+        return;
+      }
+      save({ id: out.id, listing: current.id, name, people, with: payload.with, dog: payload.dog, note: payload.note, when: new Date().toISOString() });
+      const first = name.split(" ")[0];
+      $("rq-done-title").textContent = current.id === WAITLIST.id ? "You're on the list" : "Request sent";
+      $("rq-done-text").textContent = current.id === WAITLIST.id
+        ? `Thanks, ${first}. We have you on the waiting list for ${people === 1 ? "1 person" : people + " people"}.`
+        : `Thanks, ${first}. We have your request for ${withThe(current)}, for ${people === 1 ? "1 person" : people + " people"}.`;
+      $("rq-form-view").hidden = true; $("rq-done-view").hidden = false;
+      $("rq-done-title").focus({ preventScroll: true });
+      $("request").scrollTop = 0;
+      renderMine();
+      refresh();
+    } catch {
+      fail("That didn't send. Check your connection and try again. If it keeps happening, let Dan or MaKayla know.");
+    } finally {
+      sending = false; btn.disabled = false; btn.textContent = label;
+    }
+  });
+  $("rq-minus").addEventListener("click", () => setPeople(people - 1));
+  $("rq-plus").addEventListener("click", () => setPeople(people + 1));
+  $("rq-name").addEventListener("input", () => { $("rq-name-err").hidden = true; $("rq-name").removeAttribute("aria-invalid"); });
+  $("mine").querySelector("button").addEventListener("click", () => {
+    const mine = saved(); if (!mine) return;
+    const listing = listingById(mine.listing);
+    if (listing.id !== WAITLIST.id && openCount(listing) <= 0) { document.getElementById("list").scrollIntoView(); return; }
+    openRequest(listing, mine);
+  });
+  $("full").querySelector("button").addEventListener("click", () => openRequest(WAITLIST));
+
+  /* ---------- dialogs ---------- */
+  function showDialog(dialog) {
+    if (!dialog.open) dialog.showModal();
+    document.documentElement.classList.add("locked");
+  }
+  document.querySelectorAll("dialog").forEach((dialog) => {
+    dialog.addEventListener("close", () => { if (!document.querySelector("dialog[open]")) document.documentElement.classList.remove("locked"); });
+    dialog.addEventListener("cancel", (e) => { if (sending) e.preventDefault(); });
+    dialog.addEventListener("click", (e) => {
+      if (e.target.closest("[data-close]") || (e.target === dialog && dialog.id === "request")) { if (!sending) dialog.close(); }
+    });
+  });
+
+  /* ---------- full-screen photos ---------- */
+  let lightbox = null;
+  function openLightbox(listing, start) {
+    const track = $("lb-track");
+    track.replaceChildren(...listing.photos.map((p) => {
+      const img = el("img", { alt: `${listing.name}: ${p.caption}`, loading: "lazy", decoding: "async" });
+      img.srcset = `${photoUrl(p, 720)} 720w, ${photoUrl(p, 1080)} 1080w, ${photoUrl(p, 1600)} 1600w`;
+      img.sizes = "100vw";
+      img.src = photoUrl(p, 1080);
+      return el("figure", { className: "slide" }, [img, el("figcaption", { textContent: p.caption })]);
+    }));
+    const count = $("lb-count"), prev = $("lb-prev"), next = $("lb-next");
+    if (lightbox) lightbox.abort();
+    lightbox = new AbortController();
+    const total = listing.photos.length;
+    const index = () => Math.round(track.scrollLeft / Math.max(1, track.clientWidth));
+    const go = (i, smooth = true) => track.scrollTo({ left: Math.max(0, Math.min(total - 1, i)) * track.clientWidth, behavior: smooth ? "smooth" : "instant" });
+    const update = () => { const i = index(); count.textContent = `${i + 1} / ${total}`; prev.disabled = i <= 0; next.disabled = i >= total - 1; };
+    const on = { signal: lightbox.signal };
+    track.addEventListener("scroll", () => requestAnimationFrame(update), { passive: true, signal: lightbox.signal });
+    prev.addEventListener("click", () => go(index() - 1), on);
+    next.addEventListener("click", () => go(index() + 1), on);
+    $("lightbox").addEventListener("keydown", (e) => {
+      if (e.key === "ArrowRight") { e.preventDefault(); go(index() + 1); }
+      if (e.key === "ArrowLeft") { e.preventDefault(); go(index() - 1); }
+    }, on);
+    $("lightbox").setAttribute("aria-label", `Photos of ${withThe(listing)}`);
+    showDialog($("lightbox"));
+    go(start, false); update();
+    track.focus({ preventScroll: true });
+  }
+
+  /* ---------- start ---------- */
+  $("practice").hidden = !PRACTICE;
+  fetch("cabins.json", { cache: "no-cache" })
+    .then((r) => { if (!r.ok) throw new Error(r.status); return r.json(); })
+    .then((json) => {
+      data = json; avail = baked(); renderList(); refresh();
+      document.addEventListener("visibilitychange", () => { if (!document.hidden) refresh(); });
+      const want = location.hash.slice(1);
+      if (want && document.getElementById(want)) document.getElementById(want).scrollIntoView();
+    })
+    .catch(() => { $("list").setAttribute("aria-busy", "false"); $("loadfail").hidden = false; });
+})();
+</script>
+</body>
+</html>
