@@ -295,7 +295,9 @@ input[aria-invalid=true]{border-color:var(--warn)}
   "use strict";
   const CFG = Object.assign({ api: "", site: "https://dan-and-mak.minted.us" }, window.STAY || {});
   const params = new URLSearchParams(location.search);
-  const PRACTICE = params.has("practice");
+  // Preview: set in config.js while requests are not connected. The form works end to end but saves nothing.
+  const PREVIEW = !CFG.api && CFG.preview === true;
+  const PRACTICE = PREVIEW || params.has("practice");
   const WAITLIST = { id: "waiting-list", name: "Waiting list", sleeps: 6, units: 0, photos: [] };
   const KEY = PRACTICE ? "stay.practice.v1" : "stay.request.v1";   // practice never touches a real request
   const $ = (id) => document.getElementById(id);
@@ -617,6 +619,7 @@ input[aria-invalid=true]{border-color:var(--warn)}
 
   /* ---------- start ---------- */
   $("practice").hidden = !PRACTICE;
+  if (PREVIEW) $("practice").querySelector("p").textContent = "Preview: requests aren't open yet, so nothing you send here is saved.";
   fetch("cabins.json", { cache: "no-cache" })
     .then((r) => { if (!r.ok) throw new Error(r.status); return r.json(); })
     .then((json) => {
