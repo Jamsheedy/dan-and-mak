@@ -335,6 +335,18 @@ input[aria-invalid=true]{border-color:var(--warn)}
   const withThe = (l) => (l.id === WAITLIST.id ? "the waiting list" : "the " + l.name);
   const photoUrl = (p, size) => `photos/${p.file}-${size}.jpg`;
 
+  // One key per request until it is answered, so sending again after a lost connection isn't saved twice.
+  let sendKey = "";
+  const keyForSend = () => {
+    if (!sendKey) try { sendKey = localStorage.getItem(KEY + ".key") || ""; } catch { /* private mode: fine */ }
+    if (!sendKey) {
+      sendKey = Date.now().toString(36) + "-" + Math.random().toString(36).slice(2, 12);
+      try { localStorage.setItem(KEY + ".key", sendKey); } catch { /* private mode: fine */ }
+    }
+    return sendKey;
+  };
+  const clearSendKey = () => { sendKey = ""; try { localStorage.removeItem(KEY + ".key"); } catch { /* fine */ } };
+
   /* ---------- availability ---------- */
   function baked() {
     const out = {};
@@ -355,11 +367,12 @@ input[aria-invalid=true]{border-color:var(--warn)}
       clearTimeout(timer);
       const body = await res.json();
       if (body && body.ok && body.listings) {
+        const before = JSON.stringify(avail);
         for (const l of data.listings) {
           const live = body.listings[l.id];
           if (live && Number.isFinite(live.open)) avail[l.id] = { open: live.open, total: live.total || l.units, dogOpen: live.dogOpen !== false };
         }
-        renderList();
+        if (JSON.stringify(avail) !== before) renderList();
       }
     } catch { /* keep what is on screen */ }
   }
@@ -432,7 +445,10 @@ input[aria-invalid=true]{border-color:var(--warn)}
   function renderList() {
     const list = $("list");
     const order = [...data.listings].sort((a, b) => (openCount(a) <= 0) - (openCount(b) <= 0));
+    const spots = {};                                  // keep each gallery on the photo it was showing
+    list.querySelectorAll(".card").forEach((c) => { spots[c.id] = c.querySelector(".track").scrollLeft; });
     list.replaceChildren(...order.map((l, i) => card(l, i === 0)));
+    list.querySelectorAll(".card").forEach((c) => { if (spots[c.id]) c.querySelector(".track").scrollTo({ left: spots[c.id], behavior: "instant" }); });
     list.setAttribute("aria-busy", "false");
     $("full").hidden = !data.listings.every((l) => openCount(l) <= 0);
     renderMine();
@@ -525,7 +541,7 @@ input[aria-invalid=true]{border-color:var(--warn)}
     const mine = saved();
     const payload = {
       listing: current.id, name, people, with: $("rq-with").value.trim(), dog: !!(current.dog && $("rq-dog").checked),
-      note: $("rq-note").value.trim(), website: $("rq-website").value, replaces: mine ? mine.id : "",
+      note: $("rq-note").value.trim(), website: $("rq-website").value, replaces: mine ? mine.id : "", key: keyForSend(),
     };
     sending = true;
     const btn = $("rq-send"), label = btn.textContent;
@@ -539,11 +555,14 @@ input[aria-invalid=true]{border-color:var(--warn)}
           renderList();
         } else if (out && out.error === "busy") {
           fail("We're getting a lot of requests right now. Please try again in a minute.");
+        } else if (!out || out.error === "server") {
+          fail("Something went wrong on our side. Please try again in a few minutes. If it keeps happening, let Dan or MaKayla know.");
         } else {
           fail("That didn't send. Please check what you typed and try again.");
         }
         return;
       }
+      clearSendKey();
       save({ id: out.id, listing: current.id, name, people, with: payload.with, dog: payload.dog, note: payload.note, when: new Date().toISOString() });
       const first = name.split(" ")[0];
       $("rq-done-title").textContent = current.id === WAITLIST.id ? "You're on the list" : "Request sent";
