@@ -16,7 +16,7 @@
 :root{
   --bar:#AFCCD1; --olive:#818C61; --ink:#687350; --ink-soft:#8A9470; --leaf:#A5B37B;
   --deep:#435D5B; --deep-press:#35504E; --paper:#fff; --wash:#F5F7F0; --line:#E3E8D8;
-  --taken:#8C9088; --warn:#9A4B2F; --warn-wash:#FBF1EC;
+  --taken:#6C7168; --warn:#9A4B2F; --warn-wash:#FBF1EC;
   --serif:"Baskervville","Libre Baskerville",Baskerville,Georgia,serif;
   --caps:"Josefin Sans","Gill Sans","Trebuchet MS",sans-serif;
   --script:"WindSong","Snell Roundhand","Apple Chancery",cursive;
@@ -127,7 +127,7 @@ form{display:grid;gap:16px;margin-top:18px}
 label,.label{font-family:var(--caps);font-weight:600;letter-spacing:.12em;text-transform:uppercase;font-size:.74rem;color:var(--deep);
   display:block;margin-bottom:6px}
 label i,.label i{font-style:normal;font-weight:400;letter-spacing:.06em;text-transform:none;color:var(--ink-soft);font-size:.82rem}
-input[type=text],textarea{width:100%;font-family:var(--serif);font-size:1.06rem;color:#3F4A3D;border:1px solid #C9D0BC;border-radius:3px;
+input[type=text],input[type=email],textarea{width:100%;font-family:var(--serif);font-size:1.06rem;color:#3F4A3D;border:1px solid #C9D0BC;border-radius:3px;
   padding:13px 12px;background:#fff}
 textarea{min-height:76px;resize:vertical}
 input[aria-invalid=true]{border-color:var(--warn)}
@@ -142,6 +142,11 @@ input[aria-invalid=true]{border-color:var(--warn)}
   font-weight:400;color:var(--ink);margin:0;cursor:pointer}
 .check input{width:24px;height:24px;margin:2px 0 0;accent-color:var(--deep);flex:none}
 .check small{display:block;font-size:.88rem;color:var(--ink-soft)}
+.hint{font-size:.88rem;color:var(--ink-soft);margin:6px 0 0}
+.mine{list-style:none;flex:1 1 100%;margin:0;padding:0}
+.mine li{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:6px 0}
+.mine li+li{border-top:1px solid var(--line)}
+.center{justify-self:center}
 .hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
 .alert{background:var(--warn-wash);color:var(--warn);border-radius:3px;padding:12px 14px;font-size:.98rem}
 .small{font-size:.9rem;text-align:center;margin:0}
@@ -197,7 +202,7 @@ input[aria-invalid=true]{border-color:var(--warn)}
   </header>
 
   <ol class="steps">
-    <li><span class="n">1</span><div><b>Pick a cabin</b><span>Look through the photos, then tap Request under the one you'd like.</span></div></li>
+    <li><span class="n">1</span><div><b>Pick a cabin</b><span>Look through the photos, then tap Request under the one you'd like. Need more than one? Send a request for each.</span></div></li>
     <li><span class="n">2</span><div><b>We confirm</b><span>We'll be in touch to confirm your cabin.</span></div></li>
     <li><span class="n">3</span><div><b>Pay Largo directly</b><span>Largo Resort sends you a link to book and pay. Your cabin is booked once you've paid the resort.</span></div></li>
   </ol>
@@ -205,9 +210,9 @@ input[aria-invalid=true]{border-color:var(--warn)}
      Largo sends your exact total with the booking link.</p>
 
   <div id="practice" class="notice practice" hidden><p>Practice mode: nothing you send here is saved.</p></div>
-  <div id="mine" class="notice" hidden aria-live="polite"><p></p><button class="link" type="button">Change it</button></div>
-  <div id="full" class="notice" hidden><p>Every cabin is spoken for. Join the waiting list and we'll be in touch if one opens up.</p>
-    <button class="link" type="button">Join the waiting list</button></div>
+  <div id="mine" class="notice" hidden aria-live="polite"><p></p></div>
+  <div id="full" class="notice" hidden><p>Every cabin is spoken for. Join the waiting list for one you like below, or for whichever opens up first.</p>
+    <button class="link" type="button">Any cabin is fine</button></div>
 
   <section class="list" id="list" aria-label="Cabins" aria-busy="true"></section>
   <p id="loadfail" class="alert" hidden>The cabins didn't load. Check your connection and refresh the page.</p>
@@ -243,7 +248,13 @@ input[aria-invalid=true]{border-color:var(--warn)}
           <p id="rq-name-err" class="err" hidden>Please add your first and last name.</p>
         </div>
         <div>
-          <span class="label" id="rq-people-label">How many people, including you?</span>
+          <label for="rq-email">Your email</label>
+          <input id="rq-email" name="email" type="email" inputmode="email" autocomplete="email" autocapitalize="none" spellcheck="false" maxlength="120" required>
+          <p id="rq-email-err" class="err" hidden>Please add your email, like name@example.com.</p>
+          <p class="hint">Only used to reach you about your cabin.</p>
+        </div>
+        <div>
+          <span class="label" id="rq-people-label">How many people in this cabin?</span>
           <div class="stepper" role="group" aria-labelledby="rq-people-label">
             <button type="button" id="rq-minus" aria-label="One fewer person">&minus;</button>
             <output id="rq-people" aria-live="polite">2</output>
@@ -252,7 +263,7 @@ input[aria-invalid=true]{border-color:var(--warn)}
           </div>
         </div>
         <div>
-          <label for="rq-with">Who's staying with you? <i>Optional</i></label>
+          <label for="rq-with">Who's staying in it? <i>Optional</i></label>
           <input id="rq-with" name="with" type="text" autocapitalize="words" maxlength="160" autocomplete="off">
         </div>
         <label class="check" id="rq-dog-row" hidden>
@@ -268,15 +279,17 @@ input[aria-invalid=true]{border-color:var(--warn)}
         <p id="rq-error" class="alert" role="alert" hidden></p>
         <button class="btn" id="rq-send" type="submit">Send request</button>
         <p class="small">This is a request, not a booking. Nothing is charged.</p>
+        <button class="link center" id="rq-cancel" type="button" hidden>Cancel this request</button>
       </form>
     </div>
     <div id="rq-done-view" class="done" hidden>
       <div class="tick" aria-hidden="true"><svg width="30" height="30" viewBox="0 0 30 30"><path d="M6 16l6 6 12-14" fill="none" stroke="#55653A" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
       <h2 id="rq-done-title" tabindex="-1">Request sent</h2>
       <p id="rq-done-text"></p>
-      <p>This isn't a booking yet. We'll confirm with you, then Largo Resort sends a link to pay.</p>
+      <p id="rq-done-next"></p>
       <a class="btn" data-site="/rsvp">RSVP for the wedding</a>
-      <button class="btn ghost" type="button" data-close>Done</button>
+      <button class="btn ghost" type="button" id="rq-another">Request another cabin</button>
+      <button class="link center" type="button" data-close>Done</button>
     </div>
   </div>
 </dialog>
@@ -310,6 +323,8 @@ input[aria-invalid=true]{border-color:var(--warn)}
   let data = null;          // cabins.json
   let avail = {};           // listing id -> { open, total, dogOpen }
   let current = null;       // listing in the open request form
+  let editing = null;       // the sent request being changed, or null for a new one
+  let waitlisting = false;  // the open form is for a waiting list
   let people = 2;
   let sending = false;
 
@@ -328,24 +343,32 @@ input[aria-invalid=true]{border-color:var(--warn)}
     svg.innerHTML = d;
   })();
 
-  const saved = () => { try { return JSON.parse(localStorage.getItem(KEY) || "null"); } catch { return null; } };
+  // Every request sent from this phone, one per cabin. (Before Dec 31 this was a single request, not a list.)
+  const saved = () => { try { return [].concat(JSON.parse(localStorage.getItem(KEY) || "[]") || []); } catch { return []; } };
   const save = (value) => { try { localStorage.setItem(KEY, JSON.stringify(value)); } catch { /* private mode: fine */ } };
   const listingById = (id) => (id === WAITLIST.id ? WAITLIST : data.listings.find((l) => l.id === id));
   const openCount = (l) => (avail[l.id] ? avail[l.id].open : l.units);
   const withThe = (l) => (l.id === WAITLIST.id ? "the waiting list" : "the " + l.name);
+  const mineFor = (l) => saved().filter((r) => r.listing === l.id);
+  const isWaiting = (l) => l.id === WAITLIST.id || openCount(l) <= 0;
   const photoUrl = (p, size) => `photos/${p.file}-${size}.jpg`;
 
-  // One key per request until it is answered, so sending again after a lost connection isn't saved twice.
-  let sendKey = "";
-  const keyForSend = () => {
-    if (!sendKey) try { sendKey = localStorage.getItem(KEY + ".key") || ""; } catch { /* private mode: fine */ }
-    if (!sendKey) {
-      sendKey = Date.now().toString(36) + "-" + Math.random().toString(36).slice(2, 12);
-      try { localStorage.setItem(KEY + ".key", sendKey); } catch { /* private mode: fine */ }
-    }
-    return sendKey;
+  // One key per unanswered request, so sending the same one again after a lost connection isn't saved twice.
+  const keys = () => { try { return JSON.parse(localStorage.getItem(KEY + ".keys") || "{}") || {}; } catch { return {}; } };
+  const spareKeys = {};                                // for private mode, where nothing can be stored
+  const slot = () => (editing ? editing.id : "new:" + current.id);
+  const setKey = (value) => {
+    const all = keys();
+    if (value) all[slot()] = spareKeys[slot()] = value; else { delete all[slot()]; delete spareKeys[slot()]; }
+    try { localStorage.setItem(KEY + ".keys", JSON.stringify(all)); } catch { /* private mode: fine */ }
   };
-  const clearSendKey = () => { sendKey = ""; try { localStorage.removeItem(KEY + ".key"); } catch { /* fine */ } };
+  const keyForSend = () => {
+    const have = keys()[slot()] || spareKeys[slot()];
+    if (have) return have;
+    const fresh = Date.now().toString(36) + "-" + Math.random().toString(36).slice(2, 12);
+    setKey(fresh);
+    return fresh;
+  };
 
   /* ---------- availability ---------- */
   function baked() {
@@ -432,12 +455,14 @@ input[aria-invalid=true]{border-color:var(--warn)}
       ]),
       el("div", { className: "spacer" }),
     ]);
-    if (!taken) {
-      const ready = PRACTICE || !!CFG.api;
-      const btn = el("button", { className: "btn", type: "button", textContent: ready ? "Request this cabin" : "Requests open soon", disabled: !ready });
-      btn.addEventListener("click", () => openRequest(listing));
-      body.append(btn);
-    }
+    const ready = PRACTICE || !!CFG.api;
+    const sent = mineFor(listing);
+    const change = sent.length > 0 && (taken || listing.units < 2);      // there is only one to ask for, and they have
+    const label = change ? "Change your request" : taken ? "Join the waiting list" : sent.length ? "Request another one" : "Request this cabin";
+    const btn = el("button", { className: "btn" + (taken || change ? " ghost" : ""), type: "button", textContent: ready ? label : "Requests open soon", disabled: !ready });
+    btn.setAttribute("aria-label", `${btn.textContent}: ${listing.name}`);
+    btn.addEventListener("click", () => openRequest(listing, change ? sent[0] : null));
+    body.append(btn);
     const node = el("article", { className: "card" + (taken ? " taken" : ""), id: listing.id }, [gallery(listing, eager), body]);
     node.setAttribute("aria-label", listing.name + (taken ? ", taken" : ""));
     return node;
@@ -454,13 +479,22 @@ input[aria-invalid=true]{border-color:var(--warn)}
     renderMine();
   }
   function renderMine() {
-    const mine = saved();
+    const mine = saved().filter((r) => listingById(r.listing));
     const box = $("mine");
-    if (!mine || !listingById(mine.listing)) { box.hidden = true; return; }
-    const when = new Date(mine.when).toLocaleDateString("en-US", { month: "long", day: "numeric" });
-    const what = mine.listing === WAITLIST.id ? "You joined the waiting list" : `You asked for ${withThe(listingById(mine.listing))}`;
-    box.querySelector("p").textContent = `${what} on ${when}. We'll be in touch to confirm.`;
-    box.hidden = false;
+    box.hidden = !mine.length;
+    if (!mine.length) return;
+    const items = mine.map((r) => {
+      const l = listingById(r.listing);
+      const what = r.listing === WAITLIST.id ? "Waiting list, any cabin" : r.waiting ? `${l.name}, waiting list` : l.name;
+      const btn = el("button", { className: "link", type: "button", textContent: "Change" });
+      btn.setAttribute("aria-label", `Change your request: ${what}`);
+      btn.addEventListener("click", () => openRequest(l, r));
+      return el("li", {}, [el("span", { textContent: `${what} · ${r.people === 1 ? "1 person" : r.people + " people"}` }), btn]);
+    });
+    box.querySelector("p").replaceChildren(mine.length === 1 ? "Your request. We'll be in touch." : `Your ${mine.length} requests. We'll be in touch about each one.`);
+    const old = box.querySelector("ul");
+    if (old) old.remove();
+    box.append(el("ul", { className: "mine" }, items));
   }
 
   /* ---------- request form ---------- */
@@ -470,44 +504,64 @@ input[aria-invalid=true]{border-color:var(--warn)}
     $("rq-minus").disabled = people <= 1;
     $("rq-plus").disabled = people >= current.sleeps;
   }
-  function openRequest(listing, prefill) {
+  function openRequest(listing, change) {
     current = listing;
-    const mine = saved();
-    const waiting = listing.id === WAITLIST.id;
+    editing = change || null;
+    waitlisting = isWaiting(listing);
+    const any = listing.id === WAITLIST.id;
     $("rq-form-view").hidden = false; $("rq-done-view").hidden = true;
-    $("rq-kicker").textContent = waiting ? "Join" : "Request";
-    $("rq-title").textContent = waiting ? "The waiting list" : listing.name;
-    $("rq-sub").textContent = waiting ? "We'll be in touch if a cabin opens up." : `Sleeps ${listing.sleeps} · ${listing.price} for all 3 nights`;
+    $("rq-kicker").textContent = editing ? "Change your request" : waitlisting ? "Join the waiting list" : "Request";
+    $("rq-title").textContent = any ? "Any cabin" : listing.name;
+    showWaiting();
     const img = $("rq-img");
     img.hidden = !listing.photos.length;
     if (listing.photos.length) img.src = photoUrl(listing.photos[0], 720);
-    $("rq-max").textContent = waiting ? "" : `Sleeps up to ${listing.sleeps}`;
-    $("rq-send").textContent = waiting ? "Join the waiting list" : "Send request";
+    $("rq-max").textContent = any ? "" : `Sleeps up to ${listing.sleeps}`;
 
     const dogRow = $("rq-dog-row");
     dogRow.hidden = !listing.dog;
-    const dogOpen = !avail[listing.id] || avail[listing.id].dogOpen !== false;
+    const dogOpen = waitlisting || !avail[listing.id] || avail[listing.id].dogOpen !== false || !!(editing && editing.dog);
     $("rq-dog").checked = false; $("rq-dog").disabled = !dogOpen;
     $("rq-dog-hint").textContent = dogOpen
       ? "Dogs stay in the Sunrise Bungalow. 50 pounds or less, $75 pet fee."
       : "The dog-friendly bungalow is already taken.";
 
-    const from = prefill || mine || {};
-    $("rq-name").value = from.name || "";
-    $("rq-with").value = prefill ? prefill.with || "" : "";
-    $("rq-note").value = prefill ? prefill.note || "" : "";
-    if (prefill && listing.dog && dogOpen) $("rq-dog").checked = !!prefill.dog;
-    setPeople(prefill ? prefill.people || 2 : Math.min(2, listing.sleeps));
+    const last = saved().slice(-1)[0] || {};           // a second cabin starts with the same name and email
+    const from = editing || {};
+    $("rq-name").value = from.name || last.name || "";
+    $("rq-email").value = from.email || last.email || "";
+    $("rq-with").value = from.with || "";
+    $("rq-note").value = from.note || "";
+    if (listing.dog && dogOpen) $("rq-dog").checked = !!from.dog;
+    setPeople(from.people || Math.min(2, listing.sleeps));
 
     const rep = $("rq-replaces");
-    rep.hidden = !mine;
-    if (mine && listingById(mine.listing)) rep.textContent = mine.listing === listing.id
-      ? "This updates the request you already sent."
-      : `This replaces your earlier request for ${withThe(listingById(mine.listing))}.`;
+    const others = saved().length;
+    rep.hidden = !editing && !others;
+    rep.textContent = editing ? "This updates the request you already sent."
+      : `This adds to the ${others === 1 ? "request" : others + " requests"} you already sent.`;
+    resetCancel();
+    $("rq-cancel").hidden = !editing;
 
     $("rq-error").hidden = true; $("rq-name-err").hidden = true; $("rq-name").removeAttribute("aria-invalid");
+    $("rq-email-err").hidden = true; $("rq-email").removeAttribute("aria-invalid");
     showDialog($("request"));
     if (!$("rq-name").value) $("rq-name").focus({ preventScroll: true });
+  }
+  function showWaiting() {
+    const any = current.id === WAITLIST.id;
+    $("rq-sub").textContent = any ? "We'll be in touch if one opens up."
+      : waitlisting ? "This one is taken. We'll be in touch if it opens up."
+      : `Sleeps ${current.sleeps} · ${current.price} for all 3 nights`;
+    $("rq-send").textContent = editing ? "Save changes" : waitlisting ? "Join the waiting list" : "Send request";
+  }
+  let cancelArmed = false;
+  function resetCancel() { cancelArmed = false; $("rq-cancel").textContent = "Cancel this request"; }
+  function explain(out) {
+    if (out && out.error === "busy") return "We're getting a lot of requests right now. Please try again in a minute.";
+    if (out && out.error === "email") return "Please check your email address and try again.";
+    if (!out || out.error === "server") return "Something went wrong on our side. Please try again in a few minutes. If it keeps happening, let Dan or MaKayla know.";
+    return "That didn't send. Please check what you typed and try again.";
   }
   function fail(message) {
     const box = $("rq-error");
@@ -519,7 +573,7 @@ input[aria-invalid=true]{border-color:var(--warn)}
     if (PRACTICE) {
       await new Promise((r) => setTimeout(r, 700));
       if (params.get("practice") === "fail") throw new Error("practice failure");
-      return { ok: true, id: "PRACTICE" };
+      return { ok: true, id: "PRACTICE-" + Date.now(), waiting: !!payload.waitlist };
     }
     const ctl = new AbortController();
     const timer = setTimeout(() => ctl.abort(), 25000);
@@ -538,58 +592,77 @@ input[aria-invalid=true]{border-color:var(--warn)}
     $("rq-name-err").hidden = nameOk;
     if (!nameOk) { $("rq-name").setAttribute("aria-invalid", "true"); $("rq-name").focus(); return; }
     $("rq-name").removeAttribute("aria-invalid");
-    const mine = saved();
+    const email = $("rq-email").value.trim();
+    const emailOk = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
+    $("rq-email-err").hidden = emailOk;
+    if (!emailOk) { $("rq-email").setAttribute("aria-invalid", "true"); $("rq-email").focus(); return; }
+    $("rq-email").removeAttribute("aria-invalid");
     const payload = {
-      listing: current.id, name, people, with: $("rq-with").value.trim(), dog: !!(current.dog && $("rq-dog").checked),
-      note: $("rq-note").value.trim(), website: $("rq-website").value, replaces: mine ? mine.id : "", key: keyForSend(),
+      listing: current.id, name, email, people, with: $("rq-with").value.trim(), dog: !!(current.dog && $("rq-dog").checked),
+      note: $("rq-note").value.trim(), website: $("rq-website").value, replaces: editing ? editing.id : "",
+      waitlist: waitlisting, key: keyForSend(),
     };
+    resetCancel();
     sending = true;
-    const btn = $("rq-send"), label = btn.textContent;
+    const btn = $("rq-send");
     btn.disabled = true; btn.textContent = "Sending…"; $("rq-error").hidden = true;
     try {
       const out = await send(payload);
       if (!out || !out.ok) {
         if (out && out.error === "taken") {
-          fail(`Sorry, ${withThe(current)} was just taken. Close this and pick another cabin.`);
+          // Taken since the page loaded: the same form, one tap from its waiting list.
           if (avail[current.id]) avail[current.id].open = 0;
+          waitlisting = true;
+          fail(`Sorry, ${withThe(current)} was just taken. You can join its waiting list, or close this and pick another cabin.`);
           renderList();
-        } else if (out && out.error === "busy") {
-          fail("We're getting a lot of requests right now. Please try again in a minute.");
-        } else if (!out || out.error === "server") {
-          fail("Something went wrong on our side. Please try again in a few minutes. If it keeps happening, let Dan or MaKayla know.");
-        } else {
-          fail("That didn't send. Please check what you typed and try again.");
-        }
+        } else fail(explain(out));
         return;
       }
-      clearSendKey();
-      save({ id: out.id, listing: current.id, name, people, with: payload.with, dog: payload.dog, note: payload.note, when: new Date().toISOString() });
-      const first = name.split(" ")[0];
-      $("rq-done-title").textContent = current.id === WAITLIST.id ? "You're on the list" : "Request sent";
-      $("rq-done-text").textContent = current.id === WAITLIST.id
-        ? `Thanks, ${first}. We have you on the waiting list for ${people === 1 ? "1 person" : people + " people"}.`
-        : `Thanks, ${first}. We have your request for ${withThe(current)}, for ${people === 1 ? "1 person" : people + " people"}.`;
+      setKey("");
+      const waiting = current.id === WAITLIST.id || !!out.waiting;
+      const entry = { id: out.id, listing: current.id, name, email, people, with: payload.with, dog: payload.dog, note: payload.note, waiting, when: new Date().toISOString() };
+      const all = saved(), at = editing ? all.findIndex((r) => r.id === editing.id) : -1;
+      if (at >= 0) all[at] = entry; else all.push(entry);
+      save(all);
+      const first = name.split(" ")[0], group = people === 1 ? "1 person" : people + " people";
+      $("rq-done-title").textContent = editing ? "Request updated" : waiting ? "You're on the list" : "Request sent";
+      $("rq-done-text").textContent = current.id === WAITLIST.id ? `Thanks, ${first}. We have you on the waiting list for ${group}.`
+        : waiting ? `Thanks, ${first}. We have you on the waiting list for ${withThe(current)}, for ${group}.`
+        : `Thanks, ${first}. We have your request for ${withThe(current)}, for ${group}.`;
+      $("rq-done-next").textContent = waiting ? `We'll be in touch at ${email} if it opens up.`
+        : `This isn't a booking yet. We'll be in touch at ${email} to confirm, then Largo Resort sends a link to pay.`;
       $("rq-form-view").hidden = true; $("rq-done-view").hidden = false;
       $("rq-done-title").focus({ preventScroll: true });
       $("request").scrollTop = 0;
-      renderMine();
+      renderList();
       refresh();
     } catch {
       fail("That didn't send. Check your connection and try again. If it keeps happening, let Dan or MaKayla know.");
     } finally {
-      sending = false; btn.disabled = false; btn.textContent = label;
+      sending = false; btn.disabled = false; showWaiting();
     }
   });
+  $("rq-cancel").addEventListener("click", async () => {
+    if (sending || !editing) return;
+    if (!cancelArmed) { cancelArmed = true; $("rq-cancel").textContent = "Tap again to cancel it"; return; }
+    sending = true; $("rq-cancel").textContent = "Cancelling…"; $("rq-error").hidden = true;
+    try {
+      const out = await send({ action: "cancel", id: editing.id });
+      if (!out || !out.ok) { fail(explain(out)); return; }
+      setKey("");
+      save(saved().filter((r) => r.id !== editing.id));
+      $("request").close();
+      renderList();
+    } catch {
+      fail("That didn't go through. Check your connection and try again.");
+    } finally { sending = false; resetCancel(); }
+  });
+  $("rq-another").addEventListener("click", () => { $("request").close(); $("list").scrollIntoView(); });
   $("rq-minus").addEventListener("click", () => setPeople(people - 1));
   $("rq-plus").addEventListener("click", () => setPeople(people + 1));
   $("rq-name").addEventListener("input", () => { $("rq-name-err").hidden = true; $("rq-name").removeAttribute("aria-invalid"); });
-  $("mine").querySelector("button").addEventListener("click", () => {
-    const mine = saved(); if (!mine) return;
-    const listing = listingById(mine.listing);
-    if (listing.id !== WAITLIST.id && openCount(listing) <= 0) { document.getElementById("list").scrollIntoView(); return; }
-    openRequest(listing, mine);
-  });
-  $("full").querySelector("button").addEventListener("click", () => openRequest(WAITLIST));
+  $("rq-email").addEventListener("input", () => { $("rq-email-err").hidden = true; $("rq-email").removeAttribute("aria-invalid"); });
+  $("full").querySelector("button").addEventListener("click", () => openRequest(WAITLIST, mineFor(WAITLIST)[0]));
 
   /* ---------- dialogs ---------- */
   function showDialog(dialog) {
